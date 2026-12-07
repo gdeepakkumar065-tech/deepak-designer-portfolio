@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Portfolio of Deepak — graphic designer. Posters, logos, social media creatives and vector illustrations." />
+    <link rel="icon" href="data:," />
+    <title>Deepak Designer — Graphic Designer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f4f1;
+        --surface: #ffffff;
+        --surface-alt: #ececea;
+        --text: #101014;
+        --dim: #5f5f66;
+        --border: #d9d9d4;
+        --accent: #b8e62e;
+        --accent-ink: #101014;
+        --artboard: #ffffff;
+        --header-bg: rgba(244, 244, 241, 0.92);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101014;
+          --surface: #1a1a20;
+          --surface-alt: #232329;
+          --text: #f4f4f1;
+          --dim: #a8a8b0;
+          --border: #2e2e36;
+          --accent: #b8e62e;
+          --accent-ink: #101014;
+          --artboard: #ffffff;
+          --header-bg: rgba(16, 16, 20, 0.92);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .font-display { font-family: "Bricolage Grotesque", "Archivo", system-ui, sans-serif; }
+      a { color: inherit; }
+      button, a.chip, nav a { min-height: 36px; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+      .wrap { max-width: 1152px; margin: 0 auto; padding: 0 16px; }
+
+      /* Header */
+      header {
+        position: sticky; top: 0; z-index: 30;
+        border-bottom: 1px solid var(--border);
+        background: var(--header-bg);
+        backdrop-filter: blur(8px);
+        padding-top: env(safe-area-inset-top);
+      }
+      .header-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+      .brand { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+      .brand .dot { color: #7ac70c; }
+      nav.main { display: none; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; }
+      nav.main a { text-decoration: none; display: inline-flex; align-items: center; padding: 2px 0; }
+      nav.main a:hover { text-decoration: underline; text-underline-offset: 4px; }
+      @media (min-width: 640px) { nav.main { display: flex; } }
+      .hire-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--text); color: var(--bg);
+        border-radius: 999px; padding: 8px 18px;
+        font-size: 14px; font-weight: 700; text-decoration: none;
+      }
+
+      /* Hero */
+      .canvas-dots {
+        background-image: radial-gradient(circle, var(--border) 1.2px, transparent 1.2px);
+        background-size: 22px 22px;
+      }
+      .hero { padding: 40px 0 44px; }
+      @media (min-width: 640px) { .hero { padding: 56px 0 60px; } }
+      .hero-grid { display: grid; gap: 40px; align-items: center; }
+      @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.1fr 1fr; } }
+      .badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--border); background: var(--surface);
+        border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+      }
+      .badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: #7ac70c; }
+      h1.hero-name {
+        margin: 20px 0 0; font-size: 17vw; line-height: 0.9;
+        font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em;
+      }
+      @media (min-width: 640px) { h1.hero-name { font-size: 72px; } }
+      @media (min-width: 1024px) { h1.hero-name { font-size: 96px; } }
+      h1.hero-name .outline {
+        color: transparent;
+        -webkit-text-stroke: 2px var(--text);
+      }
+      .hero-role { margin: 16px 0 0; font-size: 26px; font-weight: 700; }
+      @media (min-width: 640px) { .hero-role { font-size: 30px; } }
+      .hero-tag { margin: 8px 0 0; max-width: 28rem; font-size: 18px; color: var(--dim); }
+      .hero-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn-dark {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--text); color: var(--bg);
+        border-radius: 999px; padding: 12px 24px; font-size: 14px; font-weight: 700; text-decoration: none;
+      }
+      .btn-ghost {
+        display: inline-flex; align-items: center;
+        border: 2px solid var(--text); border-radius: 999px; padding: 10px 24px;
+        font-size: 14px; font-weight: 700; text-decoration: none;
+      }
+
+      /* Artboard */
+      .artboard {
+        display: block;
+        position: relative; width: 100%;
+        border: 1px solid var(--border); background: var(--artboard);
+        aspect-ratio: 4 / 3;
+      }
+      .artboard .frame { display: block; position: absolute; inset: 0; overflow: hidden; }
+      .artboard img, .artboard video { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .artboard video { background: #000; }
+      .handle { position: absolute; width: 10px; height: 10px; border: 2px solid var(--text); background: var(--accent); pointer-events: none; z-index: 2; }
+      .handle.tl { left: -5px; top: -5px; } .handle.tr { right: -5px; top: -5px; }
+      .handle.bl { left: -5px; bottom: -5px; } .handle.br { right: -5px; bottom: -5px; }
+      .video-badge {
+        position: absolute; left: 8px; top: 8px; z-index: 3;
+        display: inline-flex; align-items: center; gap: 6px;
+        background: rgba(0,0,0,0.7); color: #fff;
+        border-radius: 999px; padding: 4px 10px;
+        font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
+        pointer-events: none;
+      }
+      .artboard-caption { margin-top: 12px; text-align: center; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; color: var(--dim); }
+      button.artboard-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: inherit; }
+
+      /* Marquee */
+      .marquee {
+        overflow: hidden; border-top: 2px solid var(--text); border-bottom: 2px solid var(--text);
+        background: var(--accent); color: var(--accent-ink); padding: 10px 0;
+      }
+      .marquee-track { display: flex; width: max-content; align-items: center; gap: 24px; white-space: nowrap; animation: marquee-x 26s linear infinite; }
+      .marquee-track span { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
+      @keyframes marquee-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+      /* Sections */
+      section.block { padding: 48px 0; scroll-margin-top: 84px; }
+      @media (min-width: 640px) { section.block { padding: 64px 0; } }
+      h2.sec { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.05; }
+      @media (min-width: 640px) { h2.sec { font-size: 48px; } }
+      .sec-sub { margin: 8px 0 0; max-width: 28rem; color: var(--dim); }
+
+      /* Filters */
+      .filters { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        display: inline-flex; align-items: center;
+        border: 1.5px solid var(--text); border-radius: 999px;
+        background: transparent; color: var(--text);
+        padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+        font-family: inherit;
+      }
+      .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+      .chip .count { opacity: 0.65; font-weight: 600; margin-left: 6px; }
+
+      /* Work grid */
+      .grid { margin-top: 32px; display: grid; gap: 40px 24px; }
+      @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .card h3 { margin: 2px 0 0; font-size: 20px; font-weight: 700; line-height: 1.25; }
+      .card .cat { margin: 12px 0 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--dim); }
+      .card .desc { margin: 4px 0 0; font-size: 14px; color: var(--dim); }
+      .card .view-hint { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--dim); }
+      .card[hidden] { display: none; }
+
+      /* Services */
+      .service { display: flex; gap: 16px; border-top: 1px solid var(--border); padding: 20px 0; }
+      @media (min-width: 640px) { .service { gap: 32px; } }
+      .service .num { font-size: 18px; font-weight: 700; color: var(--dim); }
+      .service h3 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
+      @media (min-width: 640px) { .service h3 { font-size: 24px; } }
+      .service p { margin: 4px 0 0; max-width: 36rem; color: var(--dim); }
+      .services-list { margin-top: 24px; }
+
+      /* About */
+      .about-grid { display: grid; gap: 40px; }
+      @media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1fr; } }
+      .about-text { margin: 16px 0 0; font-size: 18px; line-height: 1.65; color: var(--dim); }
+      .exp { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+      .exp li { border-left: 3px solid var(--accent); padding-left: 14px; }
+      .exp .when { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--dim); }
+      .exp .what { font-weight: 700; }
+      .exp .where { color: var(--dim); font-size: 14px; }
+      h3.sub { margin: 0; font-size: 24px; font-weight: 700; }
+      .skills { margin-top: 20px; display: grid; gap: 16px; }
+      .skill .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .skill .name { font-weight: 500; }
+      .skill .lvl { font-size: 14px; font-weight: 600; color: var(--dim); }
+      .skill .bar { margin-top: 6px; height: 8px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
+      .skill .fill { height: 100%; border-radius: 999px; background: var(--accent); }
+      .toolkit { margin-top: 20px; font-size: 14px; color: var(--dim); }
+      .toolkit strong { color: var(--text); }
+
+      /* Contact */
+      .contact-card { background: var(--text); color: var(--bg); border-radius: 24px; padding: 40px 24px; }
+      @media (min-width: 640px) { .contact-card { padding: 56px 40px; } }
+      .contact-card h2 { margin: 0; max-width: 36rem; font-size: 36px; font-weight: 800; line-height: 1.02; letter-spacing: -0.01em; }
+      @media (min-width: 640px) { .contact-card h2 { font-size: 60px; } }
+      .contact-card .lead { margin: 12px 0 0; max-width: 32rem; opacity: 0.7; }
+      .contact-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn-accent {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--accent); color: var(--accent-ink);
+        border-radius: 999px; padding: 12px 24px; font-size: 14px; font-weight: 700; text-decoration: none;
+      }
+      .btn-outline-light {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1.5px solid currentColor; border-radius: 999px; padding: 11px 22px;
+        font-size: 14px; font-weight: 700; text-decoration: none;
+      }
+      .open-to { margin-top: 22px; font-size: 14px; opacity: 0.75; }
+      footer { padding: 32px 0 40px; text-align: center; font-size: 14px; color: var(--dim); }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed; inset: 0; z-index: 60; display: none;
+        background: rgba(8, 8, 10, 0.97); color: #f4f4f1;
+        flex-direction: column;
+      }
+      .lightbox.open { display: flex; }
+      .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; padding-top: max(12px, env(safe-area-inset-top)); }
+      .lb-title { font-size: 15px; font-weight: 700; }
+      .lb-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; opacity: 0.65; }
+      .lb-close {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1.5px solid rgba(244,244,241,0.5); background: transparent; color: #f4f4f1;
+        font-size: 18px; cursor: pointer; flex-shrink: 0;
+      }
+      .lb-stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; padding: 0 8px; min-height: 0; }
+      .lb-stage img { max-width: 100%; max-height: 100%; min-width: 0; object-fit: contain; background: #fff; }
+      .lb-nav {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1.5px solid rgba(244,244,241,0.65); background: rgba(8,8,10,0.55); color: #f4f4f1;
+        font-size: 20px; cursor: pointer;
+      }
+      #lbPrev { left: 10px; }
+      #lbNext { right: 10px; }
+      .lb-desc { padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; opacity: 0.8; max-width: 40rem; margin: 0 auto; }
+      .lb-counter { text-align: center; font-size: 12px; opacity: 0.6; padding-bottom: 4px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <a class="brand font-display" href="#top">Deepak Designer<span class="dot">.</span></a>
+        <nav class="main" aria-label="Portfolio sections">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="hire-btn" href="#contact">Hire me</a>
+      </div>
+    </header>
+
+    <div id="top" class="wrap">
+      <!-- Hero -->
+      <section class="hero canvas-dots">
+        <div class="hero-grid">
+          <div>
+            <p class="badge"><span class="pulse" aria-hidden="true"></span> Available for freelance projects</p>
+            <h1 class="hero-name font-display">Deepak<br /><span class="outline">Designer</span></h1>
+            <p class="hero-role font-display">Graphic Designer</p>
+            <p class="hero-tag">I turn ideas into bold, memorable visuals.</p>
+            <div class="hero-ctas">
+              <a class="btn-dark" href="#work">View my work
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+              </a>
+              <a class="btn-ghost" href="#contact">Let's talk</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="artboard-btn" data-lightbox="1" aria-label="View featured design, The Ultimate Game, full size">
+              <span class="artboard">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                <span class="frame"><img src="assets/the-ultimate-game.jpg" alt="The Ultimate Game — sports poster, Champions of the Court" width="1600" height="893" /></span>
+              </span>
+            </button>
+            <p class="artboard-caption">Featured artboard — The Ultimate Game</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track font-display" id="marqueeTrack"></div>
+    </div>
+
+    <main class="wrap">
+      <!-- Work -->
+      <section class="block" id="work">
+        <h2 class="sec font-display">Selected Work</h2>
+        <p class="sec-sub">A growing collection of design projects — images and logo animations. Tap any design to see it full size.</p>
+
+        <div class="filters" role="group" aria-label="Filter work by type">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All work<span class="count">12</span></button>
+          <button type="button" class="chip" data-filter="poster" aria-pressed="false">Posters<span class="count">4</span></button>
+          <button type="button" class="chip" data-filter="logo" aria-pressed="false">Logo &amp; motion<span class="count">4</span></button>
+          <button type="button" class="chip" data-filter="vector" aria-pressed="false">Vector illustration<span class="count">4</span></button>
+        </div>
+
+        <div class="grid" id="workGrid">
+          <!-- 1 -->
+          <article class="card" data-group="poster">
+            <button type="button" class="artboard-btn" data-lightbox="0" aria-label="View Zebronics Axon 200 full size">
+              <span class="artboard">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                <span class="frame"><img src="assets/zebronics-axon-200.jpg" alt="Zebronics Axon 200 product poster — Feel the Wild Bass, speaker in a jungle scene" width="900" height="1600" loading="lazy" /></span>
+              </span>
+            </button>
+            <p class="cat">Product Poster</p>
+            <h3 class="font-display">Zebronics Axon 200</h3>
+            <p class="desc">Product poster for the Zebronics Axon 200 speaker — “Feel the Wild Bass”, staged in a jungle scene.</p>
+            <p class="view-hint">Tap to view full size</p>
+          </article>
+
+          <!-- 2 -->
+          <article class="card" data-group="poster">
+            <button type="button" class="artboard-btn" data-lightbox="1" aria-label="View The Ultimate Game full size">
+              <span class="artboard">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                <span class="frame"><img src="assets/the-ultimate-game.jpg" alt="The Ultimate Game — sports poster, Champions of the Court, match day announcement" width="1600" height="893" loading="lazy" /></span>
+              </span>
+            </button>
+            <p class="cat">Sports Poster</p>
+            <h3 class="font-display">The Ultimate Game</h3>
+            <p class="desc">Sports poster — “The Ultimate Game: Champions of the Court”, a match-day announcement design.</p>
+            <p class="view-hint">Tap to view full size</p>
+          </article>
+
+          <!-- 3 -->
+          <article class="card" data-group="poster">
+            <button type="button" class="artboard-btn" data-lightbox="2" aria-label="View SAI Selection Trials 2026–27 full size">
+              <span class="artboard">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                <span class="frame"><img src="assets/sai-selection-trials.jpg" alt="SAI Selection Trials 2026–27 poster for Sports Authority of India, Sundargarh — hockey and archery" width="1046" height="1480" loading="lazy" /></span>
+              </span>
+            </button>
+            <p class="cat">Sports Poster</p>
+            <h3 class="font-display">SAI Selection Trials 2026–27</h3>
+            <p class="desc">Selection trials poster for the Sports Authority of India, Sundargarh — hockey and archery disciplines.</p>
+            <p class="view-hint">Tap to view full size</p>
+          </article>
+
+          <!-- 4 -->
+          <article class="card" data-group="logo">
+            <button type="button" class="artboard-btn" data-lightbox="3" aria-label="View Stranger — Be Unknown logo full size">
+              <span class="artboard">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                <span class="frame"><img src="assets/stranger-be-unknown.jpg" alt="Stranger — Be Unknown logo design, distressed typography with a lone silhouette inside the A" width="1600" height="1565" loading="lazy" /></span>
+              </span>
+            </button>
+            <p class="cat">Logo Design</p>
+            <h3 class="font-display">Stranger — Be Unknown</h3>
+            <p class="desc">Logo design for “Stranger — Be Unknown”: distressed typography with a lone silhouette inside the A.</p>
+            <p class="view-hint">Tap to view full size</p>
+          </article>
+
+          <!-- 5 -->
+          <article class="card" data-group="poster">
+            <button type="button" class="artboard-btn" data-lightbox="4" aria-label="View Family Poster full size">
+              <span class="artboard">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                <span class="frame"><img src="assets/family-poster.jpg" alt="Family poster design — Everything happens for a reason, photo collage in cool blue tones" width="933" height="1166" loading="lazy" /></span>
+              </span>
+            </button>
+            <p class="cat">Poster Design</p>
+            <h3 class="font-display">Family Poster</h3>
+            <p class="desc">Family poster design — “Everything happens for a reason”, a photo collage in cool blue tones.</p>
+            <p class="view-hint">Tap to view full size</p>
+          </article>
+
+          <!-- 6 -->
+          <article class="card" data-group="vector">
+            <button type="button" class="artboard-btn" data-lightbox="5" aria-label="View Be The King Like Lion full size">
+              <span class="artboard">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                <span class="frame"><img src="assets/be-the-king-lion-wolf.jpg" alt="Vector poster of a lion and a wolf — Be the King Like Lion, or be Uncontrollable Wolf" width="1327" height="789" loading="lazy" /></span>
+              </span>
+            </button>
+            <p class="cat">Vector Illustration</p>
+            <h3 class="font-display">Be The King Like Lion</h3>
+            <p class="desc">Vector poster of a lion and a wolf — “Be the King Like Lion, or be Uncontrollable Wolf”.</p>
+            <p class="view-hint">Tap to view full size</p>
+          </article>
+
+          <!-- 7 -->
+          <article class="card" data-group="vector">
+            <button type="button" class="artboard-btn" data-lightbox="6" aria-label="View Focus, Discipline, Execution full size">
+              <span class="artboard">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                <span class="frame"><img src="assets/focus-discipline-execution.jpg" alt="Vector illustration combining an eagle, a lion and a wolf — Focus, Discipline, Execution" width="1527" height="856" loading="lazy" /></span>
+              </span>
+            </button>
+            <p class="cat">Vector Illustration</p>
+            <h3 class="font-display">Focus • Discipline • Execution</h3>
+            <p class="desc">Vector illustration combining an eagle, a lion and a wolf — “Focus • Discipline • Execution”.</p>
+            <p class="view-hint">Tap to view full size</p>
+          </article>
+
+          <!-- 8 -->
+          <article class="card" data-group="vector">
+            <button type="button" class="artboard-btn" data-lightbox="7" aria-label="View Chipmunk Vector full size">
+              <span class="artboard">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                <span class="frame"><img src="assets/chipmunk-vector.jpg" alt="Chipmunk character vector illustration" width="1543" height="698" loading="lazy" /></span>
+              </span>
+            </button>
+            <p class="cat">Vector Illustration</p>
+            <h3 class="font-display">Chipmunk Vector</h3>
+            <p class="desc">Chipmunk character vector illustration, traced and cleaned up from a reference image.</p>
+            <p class="view-hint">Tap to view full size</p>
+          </article>
+
+          <!-- 9 -->
+          <article class="card" data-group="vector">
+            <button type="button" class="artboard-btn" data-lightbox="8" aria-label="View Anime Girl Vector full size">
+              <span class="artboard">
+                <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+                <span class="frame"><img src="assets/anime-girl-vector.jpg" alt="Anime girl portrait as a clean vector illustration inside a circular frame" width="1600" height="714" loading="lazy" /></span>
+              </span>
+            </button>
+            <p class="cat">Vector Illustration</p>
+            <h3 class="font-display">Anime Girl Vector</h3>
+            <p class="desc">Anime girl portrait as a clean vector illustration inside a circular frame.</p>
+            <p class="view-hint">Tap to view full size</p>
+          </article>
+
+          <!-- 10 : video -->
+          <article class="card" data-group="logo">
+            <div class="artboard">
+              <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+              <span class="video-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.02 1.02 0 0 0 0-1.76L9.56 4.26A1.02 1.02 0 0 0 8 5.14Z" /></svg> Video</span>
+              <span class="frame"><video src="assets/stranger-embers.mp4" poster="assets/stranger-embers-poster.jpg" controls playsinline preload="none" aria-label="Stranger Logo Animation — Embers, 10 second video"></video></span>
+            </div>
+            <p class="cat">Logo Animation</p>
+            <h3 class="font-display">Stranger Logo Animation — Embers</h3>
+            <p class="desc">Motion version of the Stranger “Be Unknown” logo — a cosmic vortex reveal with embers and smoke. 10-second logo animation.</p>
+            <p class="view-hint">Press play to watch</p>
+          </article>
+
+          <!-- 11 : video -->
+          <article class="card" data-group="logo">
+            <div class="artboard">
+              <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+              <span class="video-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.02 1.02 0 0 0 0-1.76L9.56 4.26A1.02 1.02 0 0 0 8 5.14Z" /></svg> Video</span>
+              <span class="frame"><video src="assets/stranger-snow.mp4" poster="assets/stranger-snow-poster.jpg" controls playsinline preload="none" aria-label="Stranger Logo Animation — Snow, 10 second video"></video></span>
+            </div>
+            <p class="cat">Logo Animation</p>
+            <h3 class="font-display">Stranger Logo Animation — Snow</h3>
+            <p class="desc">Motion version of the Stranger “Be Unknown” logo — the mark shatters in with light, snow and smoke. 10-second logo animation.</p>
+            <p class="view-hint">Press play to watch</p>
+          </article>
+
+          <!-- 12 : video -->
+          <article class="card" data-group="logo">
+            <div class="artboard">
+              <span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span>
+              <span class="video-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.02 1.02 0 0 0 0-1.76L9.56 4.26A1.02 1.02 0 0 0 8 5.14Z" /></svg> Video</span>
+              <span class="frame"><video src="assets/iact-ai-promo.mp4" poster="assets/iact-ai-promo-poster.jpg" controls playsinline preload="none" aria-label="IACT — AI Promo, talking-head video with sound"></video></span>
+            </div>
+            <p class="cat">Promo Video</p>
+            <h3 class="font-display">IACT — AI Promo</h3>
+            <p class="desc">Talking-head promo video for IACT Computer Institute, Rourkela — “AI is EVERYWHERE”, with courses PGDCA, Tally, C, C++ and Java. Admissions open — call 7008445326. 24-second vertical video with sound.</p>
+            <p class="view-hint">Press play to watch</p>
+          </article>
+        </div>
+        <p id="filterStatus" class="sec-sub" role="status" style="margin-top:20px;"></p>
+      </section>
+
+      <!-- Services -->
+      <section class="block" id="services">
+        <h2 class="sec font-display">What I Do</h2>
+        <div class="services-list">
+          <div class="service">
+            <span class="num font-display">01</span>
+            <div>
+              <h3 class="font-display">Logo &amp; Brand Identity</h3>
+              <p>Logos, brand marks and identity systems that make a business instantly recognisable.</p>
+            </div>
+          </div>
+          <div class="service">
+            <span class="num font-display">02</span>
+            <div>
+              <h3 class="font-display">Social Media Design</h3>
+              <p>Scroll-stopping posts, banners and ad creatives for Instagram, Facebook and beyond.</p>
+            </div>
+          </div>
+          <div class="service">
+            <span class="num font-display">03</span>
+            <div>
+              <h3 class="font-display">Print &amp; Packaging</h3>
+              <p>Posters, flyers, packaging and print-on-demand graphics, press-ready and polished.</p>
+            </div>
+          </div>
+          <div class="service">
+            <span class="num font-display">04</span>
+            <div>
+              <h3 class="font-display">UI Design Support</h3>
+              <p>Clean, modern interface visuals and design assets for apps and websites.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="block" id="about">
+        <div class="about-grid">
+          <div>
+            <h2 class="sec font-display">About Me</h2>
+            <p class="about-text">I'm Deepak, a graphic designer who loves clean layouts, strong typography and colour that pops. I design posters, logos, social media creatives and vector illustrations that help brands get noticed.</p>
+            <ul class="exp">
+              <li>
+                <span class="when">2025 – 2026</span><br />
+                <span class="what">Graphic Designer</span><br />
+                <span class="where">Office Beacon LLC, Vadodara — 1 year</span>
+              </li>
+              <li>
+                <span class="when">2023 – 2024</span><br />
+                <span class="what">Freelance Graphic Designer</span><br />
+                <span class="where">Posters, logos and social media design for clients</span>
+              </li>
+              <li>
+                <span class="when">2022 – 2023</span><br />
+                <span class="what">Graphic Design — 1-year course</span><br />
+                <span class="where">IACT, Rourkela</span>
+              </li>
+              <li>
+                <span class="when">2021</span><br />
+                <span class="what">Bachelor's degree</span><br />
+                <span class="where">Kairali Science College, Champua</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub font-display">Skills &amp; Tools</h3>
+            <div class="skills">
+              <div class="skill"><div class="row"><span class="name">Adobe Photoshop</span><span class="lvl">90%</span></div><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+              <div class="skill"><div class="row"><span class="name">Adobe Illustrator</span><span class="lvl">85%</span></div><div class="bar"><div class="fill" style="width:85%"></div></div></div>
+              <div class="skill"><div class="row"><span class="name">Branding &amp; Logo Design</span><span class="lvl">88%</span></div><div class="bar"><div class="fill" style="width:88%"></div></div></div>
+              <div class="skill"><div class="row"><span class="name">Typography</span><span class="lvl">82%</span></div><div class="bar"><div class="fill" style="width:82%"></div></div></div>
+              <div class="skill"><div class="row"><span class="name">Print Design</span><span class="lvl">78%</span></div><div class="bar"><div class="fill" style="width:78%"></div></div></div>
+            </div>
+            <p class="toolkit"><strong>Also in my toolkit:</strong> Adobe Lightroom · Filmora (video editing)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="block" id="contact">
+        <div class="contact-card">
+          <h2 class="font-display">Let's make something bold.</h2>
+          <p class="lead">Have a project in mind? Reach out and let's design it together.</p>
+          <div class="contact-actions">
+            <a class="btn-accent" href="mailto:deepakkumargiri279@gmail.com">deepakkumargiri279@gmail.com
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </a>
+            <a class="btn-outline-light" href="tel:+918637214889">Call +91 86372 14889</a>
+            <a class="btn-outline-light" href="https://wa.me/918637214889" target="_blank" rel="noreferrer">WhatsApp</a>
+            <a class="btn-outline-light" href="https://www.linkedin.com/in/deepak-giri-134a87296" target="_blank" rel="noreferrer">LinkedIn
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </a>
+          </div>
+          <p class="open-to">Open to remote graphic design work — posters, logos and social media design — and data entry roles.</p>
+        </div>
+        <footer>© <span id="year">2026</span> Deepak Designer — Graphic Designer</footer>
+      </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Design viewer">
+      <div class="lb-top">
+        <div>
+          <div class="lb-cat" id="lbCat"></div>
+          <div class="lb-title font-display" id="lbTitle"></div>
+        </div>
+        <button type="button" class="lb-close" id="lbClose" aria-label="Close viewer">✕</button>
+      </div>
+      <div class="lb-counter" id="lbCounter"></div>
+      <div class="lb-stage">
+        <button type="button" class="lb-nav" id="lbPrev" aria-label="Previous design">‹</button>
+        <img id="lbImg" alt="" />
+        <button type="button" class="lb-nav" id="lbNext" aria-label="Next design">›</button>
+      </div>
+      <p class="lb-desc" id="lbDesc"></p>
+    </div>
+
+    <script>
+      // Marquee content (services, repeated for a seamless loop)
+      (function () {
+        var items = ["Logo & Brand Identity", "Social Media Design", "Print & Packaging", "UI Design Support"];
+        var track = document.getElementById("marqueeTrack");
+        var html = "";
+        for (var r = 0; r < 4; r++) {
+          for (var i = 0; i < items.length; i++) {
+            html += "<span>" + items[i] + " <span aria-hidden=\"true\">✦</span></span>";
+          }
+        }
+        track.innerHTML = html;
+      })();
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Filters
+      (function () {
+        var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+        var cards = Array.prototype.slice.call(document.querySelectorAll("#workGrid .card"));
+        var status = document.getElementById("filterStatus");
+        var names = { poster: "posters", logo: "logo & motion pieces", vector: "vector illustrations" };
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            var f = chip.getAttribute("data-filter");
+            chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+            var shown = 0;
+            cards.forEach(function (card) {
+              var match = f === "all" || card.getAttribute("data-group") === f;
+              card.hidden = !match;
+              if (match) shown++;
+            });
+            status.textContent = f === "all" ? "" : "Showing " + shown + " " + names[f] + " of 12 pieces.";
+          });
+        });
+      })();
+
+      // Lightbox over the nine still designs
+      (function () {
+        var designs = [
+          { src: "assets/zebronics-axon-200.jpg", title: "Zebronics Axon 200", cat: "Product Poster", desc: "Product poster for the Zebronics Axon 200 speaker — “Feel the Wild Bass”, staged in a jungle scene.", alt: "Zebronics Axon 200 product poster" },
+          { src: "assets/the-ultimate-game.jpg", title: "The Ultimate Game", cat: "Sports Poster", desc: "Sports poster — “The Ultimate Game: Champions of the Court”, a match-day announcement design.", alt: "The Ultimate Game sports poster" },
+          { src: "assets/sai-selection-trials.jpg", title: "SAI Selection Trials 2026–27", cat: "Sports Poster", desc: "Selection trials poster for the Sports Authority of India, Sundargarh — hockey and archery disciplines.", alt: "SAI Selection Trials 2026–27 poster" },
+          { src: "assets/stranger-be-unknown.jpg", title: "Stranger — Be Unknown", cat: "Logo Design", desc: "Logo design for “Stranger — Be Unknown”: distressed typography with a lone silhouette inside the A.", alt: "Stranger — Be Unknown logo design" },
+          { src: "assets/family-poster.jpg", title: "Family Poster", cat: "Poster Design", desc: "Family poster design — “Everything happens for a reason”, a photo collage in cool blue tones.", alt: "Family poster design" },
+          { src: "assets/be-the-king-lion-wolf.jpg", title: "Be The King Like Lion", cat: "Vector Illustration", desc: "Vector poster of a lion and a wolf — “Be the King Like Lion, or be Uncontrollable Wolf”.", alt: "Lion and wolf vector poster" },
+          { src: "assets/focus-discipline-execution.jpg", title: "Focus • Discipline • Execution", cat: "Vector Illustration", desc: "Vector illustration combining an eagle, a lion and a wolf — “Focus • Discipline • Execution”.", alt: "Eagle, lion and wolf vector illustration" },
+          { src: "assets/chipmunk-vector.jpg", title: "Chipmunk Vector", cat: "Vector Illustration", desc: "Chipmunk character vector illustration, traced and cleaned up from a reference image.", alt: "Chipmunk vector illustration" },
+          { src: "assets/anime-girl-vector.jpg", title: "Anime Girl Vector", cat: "Vector Illustration", desc: "Anime girl portrait as a clean vector illustration inside a circular frame.", alt: "Anime girl vector illustration" }
+        ];
+        var lb = document.getElementById("lightbox");
+        var img = document.getElementById("lbImg");
+        var title = document.getElementById("lbTitle");
+        var cat = document.getElementById("lbCat");
+        var desc = document.getElementById("lbDesc");
+        var counter = document.getElementById("lbCounter");
+        var current = 0;
+        var lastFocus = null;
+
+        function show(i) {
+          current = (i + designs.length) % designs.length;
+          var d = designs[current];
+          img.src = d.src;
+          img.alt = d.alt;
+          title.textContent = d.title;
+          cat.textContent = d.cat;
+          desc.textContent = d.desc;
+          counter.textContent = (current + 1) + " / " + designs.length;
+        }
+        function open(i, el) {
+          lastFocus = el || null;
+          show(i);
+          lb.classList.add("open");
+          document.body.style.overflow = "hidden";
+          document.getElementById("lbClose").focus();
+        }
+        function close() {
+          lb.classList.remove("open");
+          document.body.style.overflow = "";
+          img.removeAttribute("src");
+          if (lastFocus) lastFocus.focus();
+        }
+        document.querySelectorAll("[data-lightbox]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            open(parseInt(btn.getAttribute("data-lightbox"), 10), btn);
+          });
+        });
+        document.getElementById("lbClose").addEventListener("click", close);
+        document.getElementById("lbPrev").addEventListener("click", function () { show(current - 1); });
+        document.getElementById("lbNext").addEventListener("click", function () { show(current + 1); });
+        lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+        document.addEventListener("keydown", function (e) {
+          if (!lb.classList.contains("open")) return;
+          if (e.key === "Escape") close();
+          if (e.key === "ArrowLeft") show(current - 1);
+          if (e.key === "ArrowRight") show(current + 1);
+        });
+      })();
+    </script>
+  </body>
+</html>
